@@ -60,11 +60,17 @@ $(EXTENSIONS_DIR)/micro_ros_src/src:
 	git clone -b ros2 https://github.com/eProsima/micro-CDR src/micro-CDR; \
 	git clone -b rolling https://github.com/micro-ROS/rcl src/rcl; \
 	git clone -b rolling https://github.com/ros2/rclc src/rclc; \
+	cd src/rclc; \
+	git reset --hard 2283a6d76c3f41a964d03610a3305166d8c2caaa; \
+	cd ../..; \
 	git clone -b rolling https://github.com/micro-ROS/rcutils src/rcutils; \
 	git clone -b rolling https://github.com/micro-ROS/micro_ros_msgs src/micro_ros_msgs; \
 	git clone -b rolling https://github.com/micro-ROS/rosidl_typesupport src/rosidl_typesupport; \
 	git clone -b rolling https://github.com/micro-ROS/rosidl_typesupport_microxrcedds src/rosidl_typesupport_microxrcedds; \
 	git clone -b rolling https://github.com/ros2/rosidl src/rosidl; \
+	cd src/rosidl; \
+	git reset --hard 2e9ab2d70097cbfa5bb48ae4486a8a1c15a3936c; \
+	cd ../..; \
 	git clone -b rolling https://github.com/ros2/rosidl_dynamic_typesupport src/rosidl_dynamic_typesupport; \
 	git clone -b rolling https://github.com/ros2/rmw src/rmw; \
 	git clone -b rolling https://github.com/ros2/rcl_interfaces src/rcl_interfaces; \
@@ -78,10 +84,10 @@ $(EXTENSIONS_DIR)/micro_ros_src/src:
 	git clone -b rolling https://github.com/ros2/ros2_tracing src/ros2_tracing; \
 	git clone -b rolling https://github.com/micro-ROS/micro_ros_utilities src/micro_ros_utilities; \
 	git clone -b rolling https://github.com/ros2/rosidl_core src/rosidl_core; \
-    touch src/rosidl/rosidl_typesupport_introspection_cpp/COLCON_IGNORE; \
-    touch src/rcl_logging/rcl_logging_log4cxx/COLCON_IGNORE; \
-    touch src/rcl_logging/rcl_logging_spdlog/COLCON_IGNORE; \
-    touch src/rclc/rclc_examples/COLCON_IGNORE; \
+  touch src/rosidl/rosidl_typesupport_introspection_cpp/COLCON_IGNORE; \
+  touch src/rcl_logging/rcl_logging_implementation/COLCON_IGNORE; \
+  touch src/rcl_logging/rcl_logging_spdlog/COLCON_IGNORE; \
+  touch src/rclc/rclc_examples/COLCON_IGNORE; \
 	touch src/rcl/rcl_yaml_param_parser/COLCON_IGNORE; \
 	touch src/ros2_tracing/test_tracetools/COLCON_IGNORE; \
 	touch src/ros2_tracing/lttngpy/COLCON_IGNORE; \
